@@ -1,71 +1,26 @@
 package com.gildedrose;
 
 class GildedRose {
-    private static final String AGED_BRIE = "Aged Brie";
-    private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
-    private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
-    private static final String CONJURED = "Conjured";
-    private static final String FRESHFISH = "Fresh Fish";
-    private EmailSender email = new EmailSender();
-
-    private static final int MIN_QUALITY = 0;
-    private static final int MAX_QUALITY = 50;
-    private static final int BACKSTAGE_DOUBLE_INCREASE_DAYS = 10;
-    private static final int BACKSTAGE_TRIPLE_INCREASE_DAYS = 5;
-
+    private final EmailSender email;
     Item[] items;
 
     public GildedRose(Item[] items) {
+        this(items, new EmailSender() {
+            @Override
+            public void send(String to, String subject, String body) {
+                // no email outside the inn's computer
+            }
+        });
+    }
+
+    public GildedRose(Item[] items, EmailSender email) {
         this.items = items;
+        this.email = email;
     }
 
     public void updateQuality() {
         for (Item item : items) {
-            endOfDay(item);
+            ShelfItem.of(item, email).endOfDay();
         }
-    }
-
-    private void endOfDay(Item item) {
-        if (isLegendary(item)) {
-            return;
-        }
-        updateItemQuality(item);
-        item.sellIn = item.sellIn - 1;
-    }
-
-    private void updateItemQuality(Item item) {
-        if (item.name.equals(AGED_BRIE)) {
-            increaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
-        } else if (item.name.equals(BACKSTAGE_PASS)) {
-            updateBackstagePass(item);
-        } else if (item.name.startsWith(CONJURED)) {
-            decreaseQuality(item, hasPassedSellByDate(item) ? 4 : 2);
-        } else if (item.name.startsWith(FRESHFISH)) {
-            decreaseQuality(item, hasPassedSellByDate(item) ? item.quality : 3);
-        } else {
-            decreaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
-        }
-    }
-
-    private void updateBackstagePass(Item item) {
-        if (hasPassedSellByDate(item)) {
-            item.quality = MIN_QUALITY;
-            return;
-        }
-        increaseQuality(item, backstagePassIncrease(item.sellIn));
-    }
-
-    private int backstagePassIncrease(int daysToConcert) {
-        if (daysToConcert <= BACKSTAGE_TRIPLE_INCREASE_DAYS) {
-            return 3;
-        }
-        if (daysToConcert <= BACKSTAGE_DOUBLE_INCREASE_DAYS) {
-            return 2;
-        }
-        return 1;
-    }
-
-    private boolean isLegendary(Item item) {
-        return item.name.equals(SULFURAS);
     }
 }

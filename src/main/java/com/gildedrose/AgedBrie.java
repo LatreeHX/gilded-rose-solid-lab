@@ -1,6 +1,12 @@
+package com.gildedrose;
+
 class AgedBrie extends ShelfItem {
-    AgedBrie(Item item) { 
-        super(item); 
+    AgedBrie(Item item, EmailSender email) {
+        super(item, email);
     }
-    protected void updateQuality() { increaseQuality(hasPassedSellByDate() ? 2 : 1); }
+
+    @Override
+    protected void updateQuality() {
+        increaseQuality(hasPassedSellByDate() ? 2 : 1);
+    }
 }

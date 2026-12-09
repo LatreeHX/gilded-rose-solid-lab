@@ -15,7 +15,7 @@ public class InnNight {
             new Item("Conjured Mana Cake", 3, 6),
         };
 
-        GildedRose inn = new GildedRose(items);
+        GildedRose inn = new GildedRose(items, new EmailSender());
         inn.updateQuality();
 
         for (Item item : items) {
