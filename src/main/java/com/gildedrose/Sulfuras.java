@@ -1,8 +1,8 @@
 package com.gildedrose;
 
 class Sulfuras extends ShelfItem {
-    Sulfuras(Item item, EmailSender email) {
-        super(item, email);
+    Sulfuras(Item item) {
+        super(item);
     }
 
     @Override

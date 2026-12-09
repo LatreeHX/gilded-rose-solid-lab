@@ -1,8 +1,8 @@
 package com.gildedrose;
 
 class FreshFish extends ShelfItem {
-    FreshFish(Item item, EmailSender email) {
-        super(item, email);
+    FreshFish(Item item) {
+        super(item);
     }
 
     @Override

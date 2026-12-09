@@ -1,26 +1,21 @@
 package com.gildedrose;
 
 class GildedRose {
-    private final EmailSender email;
     Item[] items;
+    private final ShelfAlerts alerts;
 
-    public GildedRose(Item[] items) {
-        this(items, new EmailSender() {
-            @Override
-            public void send(String to, String subject, String body) {
-                // no email outside the inn's computer
-            }
-        });
-    }
-
-    public GildedRose(Item[] items, EmailSender email) {
+    public GildedRose(Item[] items, ShelfAlerts alerts) {
         this.items = items;
-        this.email = email;
+        this.alerts = alerts;
     }
 
     public void updateQuality() {
         for (Item item : items) {
-            ShelfItem.of(item, email).endOfDay();
+            int qualityBefore = item.quality;
+            ShelfItems.of(item).endOfDay();
+            if (qualityBefore > 0 && item.quality == 0) {
+                alerts.qualityReachedZero(item);
+            }
         }
     }
 }

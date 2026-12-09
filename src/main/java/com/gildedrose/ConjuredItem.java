@@ -1,8 +1,8 @@
 package com.gildedrose;
 
 class ConjuredItem extends ShelfItem {
-    ConjuredItem(Item item, EmailSender email) {
-        super(item, email);
+    ConjuredItem(Item item) {
+        super(item);
     }
 
     @Override

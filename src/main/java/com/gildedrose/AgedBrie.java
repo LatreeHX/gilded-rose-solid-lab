@@ -1,8 +1,8 @@
 package com.gildedrose;
 
 class AgedBrie extends ShelfItem {
-    AgedBrie(Item item, EmailSender email) {
-        super(item, email);
+    AgedBrie(Item item) {
+        super(item);
     }
 
     @Override

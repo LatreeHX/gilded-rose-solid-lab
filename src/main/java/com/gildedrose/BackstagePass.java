@@ -4,8 +4,8 @@ class BackstagePass extends ShelfItem {
     private static final int DOUBLE_INCREASE_DAYS = 10;
     private static final int TRIPLE_INCREASE_DAYS = 5;
 
-    BackstagePass(Item item, EmailSender email) {
-        super(item, email);
+    BackstagePass(Item item) {
+        super(item);
     }
 
     @Override

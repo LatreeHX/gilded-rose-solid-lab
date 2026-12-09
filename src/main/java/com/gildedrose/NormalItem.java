@@ -1,8 +1,8 @@
 package com.gildedrose;
 
 class NormalItem extends ShelfItem {
-    NormalItem(Item item, EmailSender email) {
-        super(item, email);
+    NormalItem(Item item) {
+        super(item);
     }
 
     @Override
