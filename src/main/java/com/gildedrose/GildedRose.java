@@ -5,6 +5,8 @@ class GildedRose {
     private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
     private static final String CONJURED = "Conjured";
+    private static final String FRESHFISH = "Fresh Fish";
+    private EmailSender email = new EmailSender();
 
     private static final int MIN_QUALITY = 0;
     private static final int MAX_QUALITY = 50;
@@ -38,6 +40,8 @@ class GildedRose {
             updateBackstagePass(item);
         } else if (item.name.startsWith(CONJURED)) {
             decreaseQuality(item, hasPassedSellByDate(item) ? 4 : 2);
+        } else if (item.name.startsWith(FRESHFISH)) {
+            decreaseQuality(item, hasPassedSellByDate(item) ? item.quality : 3);
         } else {
             decreaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
         }
@@ -74,6 +78,12 @@ class GildedRose {
     }
 
     private void decreaseQuality(Item item, int amount) {
+        int newQuality = Math.max(MIN_QUALITY, item.quality - amount);
+        if (newQuality == MIN_QUALITY && item.quality > MIN_QUALITY) {
+            email.send("alison@gildedrose.inn",
+            "Artículo sin calidad: " + item.name,
+            item.name + " ha llegado a calidad 0 (sellIn: " + item.sellIn + ")");
+        } 
         item.quality = Math.max(MIN_QUALITY, item.quality - amount);
     }
 }
