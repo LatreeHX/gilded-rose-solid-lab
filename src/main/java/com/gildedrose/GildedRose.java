@@ -81,8 +81,8 @@ class GildedRose {
         int newQuality = Math.max(MIN_QUALITY, item.quality - amount);
         if (newQuality == MIN_QUALITY && item.quality > MIN_QUALITY) {
             email.send("alison@gildedrose.inn",
-            "Artículo sin calidad: " + item.name,
-            item.name + " ha llegado a calidad 0 (sellIn: " + item.sellIn + ")");
+            "Article without quality " + item.name,
+            item.name + " reach the quality 0 (sellIn: " + item.sellIn + ")");
         } 
         item.quality = Math.max(MIN_QUALITY, item.quality - amount);
     }
